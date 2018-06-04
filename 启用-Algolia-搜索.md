@@ -1,4 +1,10 @@
 ## 前言
+说一下做这个搜索功能的心路历程，有几种方案可选
+1. 选用 `hexo-content-json` 类的 hexo 插件，生成一个包含所有文章内容的 xml 或 json，这样的好处是配置步骤少，但是会下载一个很大的 json 或 xml，如果文章数量较多的话得不偿失。
+2. 选用 `hexo-content-json` 类的 hexo 插件，生成一个只包含文章题目的 xml 或 json，这样文件的提交会变小，但是用处也不大了。
+3. 选用第三方的搜索，具有搜索所有文章内容的功能，最后选定了这种。
+
+PS: 感谢 Algolia & hexo-theme-next
 
 ## 步骤
 ### 注册帐号(可以用 Github 登录)
@@ -16,6 +22,8 @@ npm install --save hexo-algolia
 
 ![](https://user-images.githubusercontent.com/12322740/40921972-7fa7d64e-6843-11e8-9680-0f796767cccc.png)
 
+然后在 **Hexo 目录下的 _config** 文件中加入以下字段：
+
 ```yaml
 algolia:
   applicationID: 'your applicationID'
@@ -23,3 +31,29 @@ algolia:
   indexName: 'your apiKey name'
   chunkSize: 5000
 ```
+### 更新 index
+在 Hexo 目录下执行以下命令，注意：
+1. 如果是 Windows 系统，export 要换为 set
+2. 填入你自己的 apiKey
+
+```bash
+$ export(in windows is set) HEXO_ALGOLIA_INDEXING_KEY='apiKey'
+$ hexo algolia
+```
+
+### 主题集成
+然后在 **archer 主题目录下的 _config** 文件中加入以下字段：```yaml
+**（注意：目前有一个小 bug，不能在 hits_empty 和 hits_stats 中写入单引号，否则会报错）**
+# Algolia Search
+algolia_search:
+  enable: false
+  hits:
+    per_page: 10
+  labels:
+    input_placeholder: Search for Posts
+    hits_empty: "We didn't find any results for the search: ${query}"
+    hits_stats: "${hits} results found in ${time} ms"
+```
+
+## 参考
+[Hexo集成Algolia搜索插件](http://www.befuncool.com/2016/05/30/Hexo%E9%9B%86%E6%88%90Algolia%E6%90%9C%E7%B4%A2%E6%8F%92%E4%BB%B6/#)
