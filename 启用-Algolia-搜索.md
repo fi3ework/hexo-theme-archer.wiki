@@ -1,7 +1,7 @@
 ## 前言
 说一下做这个搜索功能的心路历程，有几种方案可选
 1. 选用 `hexo-content-json` 类的 hexo 插件，生成一个包含所有文章内容的 xml 或 json，这样的好处是配置步骤少，但是会下载一个很大的 json 或 xml，如果文章数量较多的话得不偿失。
-2. 选用 `hexo-content-json` 类的 hexo 插件，生成一个只包含文章题目的 xml 或 json，这样文件的提交会变小，但是用处也不大了。
+2. 选用 `hexo-content-json` 类的 hexo 插件，生成一个只包含文章题目的 xml 或 json，这样文件的体积会小很多，但是用处也不大了。
 3. 选用第三方的搜索，具有搜索所有文章内容的功能，最后选定了这种。
 
 PS: 感谢 Algolia & hexo-theme-next
@@ -42,12 +42,12 @@ $ hexo algolia
 ```
 
 ### 主题集成
-然后在 **archer 主题目录下的 _config** 文件中加入以下字段：```yaml
+然后在 **archer 主题目录下的 _config** 文件中修改以下字段：
 **（注意：目前有一个小 bug，不能在 hits_empty 和 hits_stats 中写入单引号，否则会报错）**
 
 ```yaml
 algolia_search:
-  enable: false
+  enable: true
   hits:
     per_page: 10
   labels:
