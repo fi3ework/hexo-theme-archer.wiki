@@ -44,7 +44,8 @@ $ hexo algolia
 ### 主题集成
 然后在 **archer 主题目录下的 _config** 文件中加入以下字段：```yaml
 **（注意：目前有一个小 bug，不能在 hits_empty 和 hits_stats 中写入单引号，否则会报错）**
-# Algolia Search
+
+```yaml
 algolia_search:
   enable: false
   hits:
