@@ -22,7 +22,7 @@ npm install --save hexo-algolia
 
 ![](https://user-images.githubusercontent.com/12322740/40921972-7fa7d64e-6843-11e8-9680-0f796767cccc.png)
 
-然后在 **Hexo 目录下的 _config** 文件中加入以下字段：
+然后在 **Hexo 目录下的 _config** 文件中加入以下字段（有三个字段是需要替换的）：
 
 ```yaml
 algolia:
@@ -37,7 +37,7 @@ algolia:
 2. 填入你自己的 apiKey
 
 ```bash
-$ export(in windows is set) HEXO_ALGOLIA_INDEXING_KEY='apiKey'
+$ export (in windows is set) HEXO_ALGOLIA_INDEXING_KEY='apiKey'
 $ hexo algolia
 ```
 
@@ -58,3 +58,5 @@ algolia_search:
 
 ## 参考
 [Hexo集成Algolia搜索插件](http://www.befuncool.com/2016/05/30/Hexo%E9%9B%86%E6%88%90Algolia%E6%90%9C%E7%B4%A2%E6%8F%92%E4%BB%B6/#)
+
+~~可算把这个坑添上了~~
