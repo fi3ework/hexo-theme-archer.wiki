@@ -52,7 +52,7 @@ algolia_search:
     per_page: 10
   labels:
     input_placeholder: Search for Posts
-    hits_empty: "We didn't find any results for the search: ${query}"
+    hits_empty: "We did not find any results for the search: ${query}"
     hits_stats: "${hits} results found in ${time} ms"
 ```
 
