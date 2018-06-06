@@ -58,9 +58,10 @@ algolia_search:
 
 ## 参考
 [Hexo集成Algolia搜索插件](http://www.befuncool.com/2016/05/30/Hexo%E9%9B%86%E6%88%90Algolia%E6%90%9C%E7%B4%A2%E6%8F%92%E4%BB%B6/#)
-
-
-
-
-
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
 ~~可算把这个坑填上了~~
