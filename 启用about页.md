@@ -14,7 +14,7 @@ layout: about
 这是一段自我介绍
 ```
 
-在**Hexo配置文件**中添加以下字段，`enable`字段控制是否开启about，`image`字段内容为about页的banner图像地址，不填写则默认使用首页banner图像。
+在**archer 配置文件**中添加以下字段，`enable`字段控制是否开启about，`image`字段内容为about页的banner图像地址，不填写则默认使用首页banner图像。
 
 ```yaml
 about:
