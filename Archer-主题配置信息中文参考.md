@@ -10,8 +10,9 @@ signature: witness me
 social:
   email: 12345@qq.com
   github: //github.com/fi3ework
-  # wechat 和 qq 需要是二维码图片的路径
+  # wechat 需要是二维码图片的路径
   wechat: /assets/example_qr.png
+  # qq 需要是二维码图片的路径
   qq: 
   telegram: 
   weibo: 
@@ -89,12 +90,15 @@ comment:
   valine_appId: 
   valine_appKey: 
   valine_placeHolder: 
-  # gitalk: https://github.com/gitalk/gitalk#options  
+  # gitalk: https://github.com/gitalk/gitalk#options
+  # 建议设置 gitalk_pathname_id 为 true
   gitalk_client_id: 
   gitalk_client_secret: 
   gitalk_admin: 
   gitalk_owner: 
   gitalk_repo: 
+  gitalk_pathname_id: false
+  gitalk_create_issue_manually: true
   # utteranc: https://utteranc.es/
   utteranc_repo:  
   utteranc_label: 
@@ -133,6 +137,18 @@ copyright:
   enable: true
   # https://creativecommons.org/
   license: '本文采用<a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">知识共享署名-非商业性使用 4.0 国际许可协议</a>进行许可'
+# 网站备案信息（适用于中国建站用户）
+website_approve:
+  enable: false
+  icp_approve: # 例如'京ICP备 04000001号'
+  beian_approve: # 例如'11040102700068'
+  beian_img: /assets/beian.png
 # 博客页面文章时效性天数提醒，0 表示不提示
 outdated_threshold: 0
+# 博客浮动按钮主题，可选值有：'default'，'rounded'
+float_button_theme: default
+# 博客阅读进度条颜色，可选值有：'default'（黑色），'feature'（主题色）
+read_progress_color: default
+# 博客 Banner 主题，可选值有：'default'，'clean'
+post_banner_theme: default
 ```
