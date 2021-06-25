@@ -1,4 +1,4 @@
-```md
+```yml
 # ========== 资料栏 ========== #
 # 头像路径
 avatar: /avatar/Misaka.jpg
