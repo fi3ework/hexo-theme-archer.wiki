@@ -1,5 +1,7 @@
 ## 前言
+
 说一下做这个搜索功能的心路历程，有几种方案可选
+
 1. 选用 `hexo-content-json` 类的 hexo 插件，生成一个包含所有文章内容的 xml 或 json，这样的好处是配置步骤少，但是会下载一个 json 或 xml，体积与所有文章的内容成正比，如果文章数量较多的话要下载的体积就会比较大，文章数量少的话又没啥必要。
 2. 选用 `hexo-content-json` 类的 hexo 插件，生成一个只包含文章题目的 xml 或 json，这样文件的体积会小很多，hexo-theme-yilia 是采用的这种方案，并且将 `#` 搜索 tag 的功能也加上了，但是 archer 已经有了 tag 分类，这样做就仅仅是搜索题目了，用处也不大。
 3. 选用第三方的搜索，具有搜索所有文章内容的功能，也是目前 hexo 主题届的老大 hexo-theme-next 采用的方案，最后选定了这种。
@@ -7,17 +9,23 @@
 PS: 感谢 Algolia & hexo-theme-next
 
 ## 步骤
+
 ### 注册帐号(可以用 Github 登录)
+
 前往 Algolia [注册页面](https://www.algolia.com/)，注册一个新账户。 可以使用 GitHub 或者 Google 账户直接登录，注册后的 14 天内拥有所有功能（包括收费类别的）。之后若未续费会自动降级为免费账户，免费账户 总共有 10,000 条记录，每月有 100,000 的可以操作数。注册完成后，创建一个新的 Index，这个 Index 将在后面使用。
 
 ![image](https://user-images.githubusercontent.com/12322740/40921716-d512bae6-6842-11e8-804e-53a8e71206ab.png)
 
 ### 安装 Algolia
+
 Index 创建完成后，此时这个 Index 里未包含任何数据。 接下来需要安装 [Hexo Algolia](https://github.com/oncletom/hexo-algolia) 扩展， 这个扩展的功能是搜集站点的内容并通过 API 发送给 Algolia。前往站点根目录，执行命令安装：
+
 ```bash
 npm install --save hexo-algolia
 ```
+
 ### 获取 keys
+
 在 Algolia 服务站点上找到需要使用的一些配置的值，包括 ApplicationID、Search-Only API Key、 Admin API Key。注意，Admin API Key 需要保密保存。点击ALL API KEYS 找到新建INDEX对应的key， 编辑权限，在弹出框中找到ACL选择勾选Add records, Delete records, List indices, Delete index权限，点击update更新。
 
 ![](https://user-images.githubusercontent.com/12322740/40921972-7fa7d64e-6843-11e8-9680-0f796767cccc.png)
@@ -26,22 +34,27 @@ npm install --save hexo-algolia
 
 ```yaml
 algolia:
-  applicationID: 'your applicationID'
+  appId: 'your applicationID'
   apiKey: 'your apiKey'
   indexName: 'your apiKey name'
-  chunkSize: 5000
 ```
+
 ### 更新 index
+
+创建一个新的 api key，需要包括如下权限：`addObject`, `deleteObject`, `listIndexes`, `deleteIndex`。
+
 在 Hexo 目录下执行以下命令，注意：
-1. 如果是 Windows 系统，export 要换为 set
-2. 填入你自己的 apiKey
+
+1. 如果是 Windows 系统，需要将 export 要换为 set；
+2. 填入刚刚新建的 api key。
 
 ```bash
-$ export (in windows is set) HEXO_ALGOLIA_INDEXING_KEY='apiKey'
+$ export HEXO_ALGOLIA_INDEXING_KEY='apiKey'
 $ hexo algolia
 ```
 
 ### 主题集成
+
 然后在 **archer 主题目录下的 _config** 文件中修改以下字段：
 **（注意：目前有一个小 bug，不能在 hits_empty 和 hits_stats 中写入单引号，否则会报错）**
 
