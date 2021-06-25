@@ -34,7 +34,7 @@ npm install --save hexo-algolia
 
 ```yaml
 algolia:
-  appId: 'your applicationID'
+  applicationID: 'your applicationID'
   apiKey: 'your apiKey'
   indexName: 'your apiKey name'
 ```
