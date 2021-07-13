@@ -3,7 +3,7 @@
 说一下做这个搜索功能的心路历程，有几种方案可选
 
 1. 选用 `hexo-content-json` 类的 hexo 插件，生成一个包含所有文章内容的 xml 或 json，这样的好处是配置步骤少，但是会下载一个 json 或 xml，体积与所有文章的内容成正比，如果文章数量较多的话要下载的体积就会比较大，文章数量少的话又没啥必要。
-2. 选用 `hexo-content-json` 类的 hexo 插件，生成一个只包含文章题目的 xml 或 json，这样文件的体积会小很多，hexo-theme-yilia 是采用的这种方案，并且将 `#` 搜索 tag 的功能也加上了，但是 archer 已经有了 tag 分类，这样做就仅仅是搜索题目了，用处也不大。
+2. 选用 `hexo-content-json` 类的 hexo 插件，生成一个只包含文章题目的 xml 或 json，这样文件的体积会小很多，hexo-theme-yilia 是采用的这种方案，并且将 `#` 搜索 tag 的功能也加上了，但是 Archer 已经有了 tag 分类，这样做就仅仅是搜索题目了，用处也不大。
 3. 选用第三方的搜索，具有搜索所有文章内容的功能，也是目前 hexo 主题届的老大 hexo-theme-next 采用的方案，最后选定了这种。
 
 PS: 感谢 Algolia & hexo-theme-next
@@ -26,22 +26,28 @@ npm install --save hexo-algolia
 
 ### 获取 keys
 
-在 Algolia 服务站点上找到需要使用的一些配置的值，包括 ApplicationID、Search-Only API Key、 Admin API Key。注意，Admin API Key 需要保密保存。点击ALL API KEYS 找到新建INDEX对应的key， 编辑权限，在弹出框中找到ACL选择勾选Add records, Delete records, List indices, Delete index权限，点击update更新。
+接下来的配置为网站上使用 Algolia 进行搜索提供凭证。
 
-![](https://user-images.githubusercontent.com/12322740/40921972-7fa7d64e-6843-11e8-9680-0f796767cccc.png)
-
-然后在 **Hexo 目录下的 _config** 文件中加入以下字段（有三个字段是需要替换的）：
+然后在 **Hexo 根目录**下的 `_config.yml` 文件中加入以下字段：
 
 ```yaml
 algolia:
-  applicationID: 'your applicationID'
-  apiKey: 'your apiKey'
-  indexName: 'your apiKey name'
+  applicationID: 'Your Algolia Application ID'
+  apiKey: 'A Search-Only API key'
+  indexName: 'The name of the Algolia index to use'
 ```
+
+其中，`applicationID` 和 `apiKey` 可以在 Algolia 控制面板左侧进入 API Keys 选单，Application ID 和 Search-Only API Key 即为所求。
+
+![](https://user-images.githubusercontent.com/12322740/40921972-7fa7d64e-6843-11e8-9680-0f796767cccc.png)
+
+`indexName` 为您创建的用于存放记录的 indice 名称。
 
 ### 更新 index
 
-创建一个新的 api key，需要包括如下权限：`addObject`, `deleteObject`, `listIndexes`, `deleteIndex`。
+接下来将读取静态博客的 `.md` 文件内容，作为搜索的索引结果。
+
+在 Algolia 控制面板中创建一个新的 api key，需要包括如下权限：`addObject`, `deleteObject`, `listIndexes`, `deleteIndex`。
 
 在 Hexo 目录下执行以下命令，注意：
 
@@ -55,8 +61,7 @@ $ hexo algolia
 
 ### 主题集成
 
-然后在 **archer 主题目录下的 _config** 文件中修改以下字段：
-**（注意：目前有一个小 bug，不能在 hits_empty 和 hits_stats 中写入单引号，否则会报错）**
+为了在 Archer 主题中加载 Algolia 并显示搜索图标，需要在 **Archer 主题目录**下的 `_config.yml` 文件中修改以下字段：
 
 ```yaml
 algolia_search:
@@ -69,12 +74,10 @@ algolia_search:
     hits_stats: "${hits} results found in ${time} ms"
 ```
 
+**（注意：不能在 hits_empty 和 hits_stats 中写入单引号，否则会报错）**
+
 ## 参考
+
 [Hexo集成Algolia搜索插件](http://www.befuncool.com/2016/05/30/Hexo%E9%9B%86%E6%88%90Algolia%E6%90%9C%E7%B4%A2%E6%8F%92%E4%BB%B6/#)
-<br />
-<br />
-<br />
-<br />
-<br />
-<br />
+
 ~~可算把这个坑填上了~~
