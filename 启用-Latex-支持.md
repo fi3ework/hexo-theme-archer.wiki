@@ -1,8 +1,10 @@
-事实上对 Latex 的支持是 Hexo 的一项功能，与 Archer 主题无关。
+# 为 Archer 主题启用 LaTeX 数学公式支持
 
-这里提供两种方案的具体实现，供君参考。
+这里提供三种方案，供君参考。
 
 ## 使用 hexo-math 渲染 LaTeX
+
+> 请确保您使用的 **Hexo 版本 >= 5.0**。
 
 [hexo-math](https://github.com/hexojs/hexo-math) 通过 Hexo 的[标签插件](https://hexo.io/zh-cn/docs/tag-plugins.html)功能，实现在博客中嵌入 KaTeX 或 MathJax。
 
@@ -11,8 +13,6 @@
 缺点是：由于渲染在服务端完成，渲染出的结果是一张 SVG 图片，无法复制其中的值，更没有右键菜单支持。
 
 ---
-
-为了引入 hexo-math，您需要确保您使用的 **Hexo 版本不小于 5.0**。
 
 在 Hexo 根目录执行：
 
@@ -31,6 +31,8 @@ npm install hexo-math --save
 包括 CSS 在内的更多配置，可以参考其[官方介绍](https://github.com/hexojs/hexo-math#global-options)的内容。
 
 ## 使用 hexo-renderer-pandoc 启用完整的 LaTeX 支持
+
+> 请确保您的 **Archer 主题版本 >= 1.6.3**。
 
 [`hexo-renderer-pandoc`](https://github.com/wzpan/hexo-renderer-pandoc) 是为 Hexo 提供的一款 Markdown 渲染引擎插件，它能够将 [Pandoc's Markdown](https://pandoc.org/) 渲染为 HTML 文档。
 
@@ -77,10 +79,45 @@ z=\dfrac{3\pi}{2}(1+2t)\sin(\dfrac{3\pi}{2}(1+2t)), &
 \end{equation}
 ```
 
-## 其它方案
+## 使用 hexo-renderer-kramed 启用完整的 LaTeX 支持
 
-您也可以更换 Hexo 渲染引擎为 `hexo-renderer-kramed`，它基于 Hexo 默认的渲染引擎，对原有 Markdown 语法支持较好。
+> 请确保您的 **Archer 主题版本 >= 1.6.3**。
 
-可以参考下面的这些博客：
+此方案基于 PR [#268](https://github.com/fi3ework/hexo-theme-archer/pull/268)，作者相关博文[链接](https://adores.cc/posts/62947.html)。
 
-- [给 Hexo 主题添加 LaTeX 公式支持](https://adores.cc/posts/62947.html)，PR [#268](https://github.com/fi3ework/hexo-theme-archer/pull/268) 的作者
+您也可以更换 Hexo 渲染引擎为 `hexo-renderer-kramed`，它基于 Hexo 默认的渲染引擎，对原有 Markdown 语法支持较好，也无需第三方软件。但此渲染引擎也存在一些问题，需要**手动编码适配**。
+
+在 Hexo 根目录下执行下面的命令：
+
+``` bash
+# 卸载默认的渲染引擎
+npm uninstall hexo-renderer-marked --save
+# 安装 hexo-renderer-kramed
+npm install hexo-renderer-kramed --save
+```
+
+然后，在 Archer 主题目录下的 `_config.yml` 设置以启用 LaTeX 数学公式：
+
+``` yml
+math:
+  mathjax:
+    enable: true
+```
+
+最后，在需要启用 LaTeX 数学公式的文章的 Front-matter 中添加 `mathjax: true` 字段即可。测试是否启用成功，您可以在这篇文章中添加下面的内容：
+
+``` markdown
+\begin{equation}
+\left\{
+\begin{array}{lr}
+x=\dfrac{3\pi}{2}(1+2t)\cos(\dfrac{3\pi}{2}(1+2t)), & \\
+y=s, & 0 \leq s \leq L,|t| \leq1. \\
+z=\dfrac{3\pi}{2}(1+2t)\sin(\dfrac{3\pi}{2}(1+2t)), &  
+\end{array}
+\right.
+\end{equation}
+```
+
+关于手动编码适配的问题，可以参考下面的这些博客：
+
+- [让 Hexo 搭建的博客支持 LaTeX](https://cps.ninja/2019/03/16/hexo-with-latex/)
