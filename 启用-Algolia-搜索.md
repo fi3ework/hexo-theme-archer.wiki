@@ -76,6 +76,35 @@ algolia_search:
 
 **（注意：不能在 hits_empty 和 hits_stats 中写入单引号，否则会报错）**
 
+### 使用 Github Actions 持续集成
+
+假设现在您已经编写好了 Hexo 博客持续集成的 Github Actions 的工作流。
+
+在 Hexo 博客根目录的 `package.json` 中添加一个新的 `scripts`，执行 `hexo algolia` 操作，例如：
+
+```json
+"scripts": {
+  "algolia": "hexo algolia",
+},
+```
+
+在您的博客的 Github 仓库中添加一个新的 Secret，例如命名为 `HEXO_ALGOLIA_INDEXING_KEY`，其值为您在前面[更新 index](#更新-index) 步骤中所使用的的 api key。
+
+修改您的 Github Actions 工作流文件，它位于仓库的 `.github\workflows` 路径下。
+
+您可以在部署操作的 `steps` 中添加一个新的步骤，需要提醒的是，这个步骤需要位于 `npm install` 之后，如下：
+
+```yml
+- name: Get algolia objects
+  run: npm run algolia
+  env: # 设置 algolia 环境变量
+    HEXO_ALGOLIA_INDEXING_KEY: ${{ secrets.HEXO_ALGOLIA_INDEXING_KEY }}
+```
+
+提交您的代码，现在您就可以在 Github 仓库的 Actions 页面查看自动部署的执行情况了。
+
+完整的工作流文件可参考[此示例](https://github.com/LolipopJ/LolipopJ.github.io/actions/runs/1040104405/workflow)。
+
 ## 参考
 
 [Hexo集成Algolia搜索插件](http://www.befuncool.com/2016/05/30/Hexo%E9%9B%86%E6%88%90Algolia%E6%90%9C%E7%B4%A2%E6%8F%92%E4%BB%B6/#)
