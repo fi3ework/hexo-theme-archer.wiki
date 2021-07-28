@@ -32,9 +32,8 @@ social:
   rss: 
 # 友链
 friends:
-  friendA: //www.baidu.com
-  friendB: //www.google.com
-  friendC: 
+  # friendA: //www.baidu.com
+  # friendB: //www.google.com
 # “关于我”页面
 about:
   # 是否启用“关于我”页面
@@ -60,6 +59,18 @@ site_header_image: '/intro/index-bg.jpg'
 post_header_image: '/intro/post-bg.jpg'
 # 404 页头图
 _404_image: '/intro/404-bg.jpg'
+
+# ========== Theme ========== #
+# 博客浮动按钮主题，可选值有：'default'，'rounded'
+float_button_theme: default
+# 博客阅读进度条颜色，可选值有：'default'（灰色），'feature'（主题色）
+read_progress_color: default
+# 博客 Banner 主题，可选值有：'default'，'clean'
+post_banner_theme: default
+# 设置主页个人信息随页面滚动
+profile_sticky: false
+# 显示文章的 Category 信息
+show_categories: false
 
 # ========== 搜索 ========== #
 algolia_search:
@@ -122,9 +133,9 @@ CNZZ_analytics:
 # ========== 其他 ========== #
 # 网站的标签页缩略图
 favicon: /assets/favicon.ico
-# 首页的文章摘要字数（默认 300，填 0 则不显示摘要）
+# 首页的文章摘要字数（默认显示 300 个字，填 0 则不显示摘要）
 truncate_length: 
-# 开启文章右侧的大纲
+# 开启文章右侧的大纲目录
 toc: true
 # 开启博客页面的字数统计 & 阅读时间
 reading_info: true
@@ -143,12 +154,26 @@ website_approve:
   icp_approve: # 例如'京ICP备 04000001号'
   beian_approve: # 例如'11040102700068'
   beian_img: /assets/beian.png
-# 博客页面文章时效性天数提醒，0 表示不提示
-outdated_threshold: 0
-# 博客浮动按钮主题，可选值有：'default'，'rounded'
-float_button_theme: default
-# 博客阅读进度条颜色，可选值有：'default'（黑色），'feature'（主题色）
-read_progress_color: default
-# 博客 Banner 主题，可选值有：'default'，'clean'
-post_banner_theme: default
+# 文章时效性提醒
+outdated_threshold:
+  enable: false
+  days: 180
+  # 默认情况下，每篇文章都将显示时效性提醒信息。但您不一定需要这样。
+  # 如果设置为 true，您可以在指定文章的 Front-matter 处设置 `timeliness: true` 以启用时效性提醒，其它文章将不显示。
+  specify_article: false
+# Mermaid 图表: https://github.com/knsv/mermaid
+mermaid:
+  enable: false
+  # 版本号 '8' 代表使用最新的 Mermaid 8.x 版本
+  version: 8.11.0
+  theme: dark
+  # 更多配置选项可查阅：https://github.com/knsv/mermaid/blob/master/src/mermaidAPI.js
+  options:
+# LaTeX 数学公式支持
+math:
+  mathjax:
+    enable: false
+    # 版本号不应该低于 '3.0.0'，否则您需要手动修改 CDN 链接。
+    # 版本号 '3' 代表使用最新的 mathjax 3.x 版本
+    version: 3.2.0
 ```
