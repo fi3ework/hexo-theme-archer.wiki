@@ -40,6 +40,29 @@ about:
   enable: true
   # “关于我”页面头图
   image: '/intro/about-bg.jpg'
+# 搜索网站功能
+search:
+  enable: false
+  # 搜索的网站链接，不能为空。例如 'fi3ework.github.io'
+  url: 
+  # 搜索引擎：'bing' (默认), 'google' or 'baidu'
+  engine: bing
+# 展示账户信息前的图标
+# 默认情况下，只识别 Fontawsome 中以 'fab' 和 'fas' 开头的免费 Icons
+# https://fontawesome.com/v5.15/icons?d=gallery&p=2&s=brands,solid&m=free
+profile_icons:
+  enable: false
+  friends: 'fas fa-heart'
+  about: 'fas fa-id-card'
+  search: 'fas fa-search'
+# 自定义链接
+profile_links:
+  # - name: GOOGLE
+  #   url: //www.google.com
+  #   icon: 'fab fa-google'
+  # - name: GALLERY
+  #   url: //www.unsplash.com
+  #   icon: 'fas fa-images'
 
 # ========== 网站 ========== #
 # 网站名称（有助于 SEO）
@@ -61,13 +84,29 @@ post_header_image: '/intro/post-bg.jpg'
 _404_image: '/intro/404-bg.jpg'
 
 # ========== Theme ========== #
+# 首页的文章摘要字数（默认显示 300 个字，填 0 则不显示摘要）
+truncate_length: 
+# Show read more button if using excerpt or abstract to display abstracts in index page
+# 显示「阅读更多」按钮，如果首页的文章配置了摘要或 hexo-excerpt
+read_more_button: false
+# 开启文章右侧的大纲目录
+toc: true
+# 开启博客页面的字数统计 & 阅读时间
+reading_info: true
+# 头图高度（默认是屏幕高度的 50%, 可以直接输入其他数字）
+index_intro_height: 50
+post_intro_height: 50
+about_intro_height: 50
 # 博客浮动按钮主题，可选值有：'default'，'rounded'
 float_button_theme: default
 # 博客阅读进度条颜色，可选值有：'default'（灰色），'feature'（主题色）
 read_progress_color: default
 # 博客 Banner 主题，可选值有：'default'，'clean'
 post_banner_theme: default
+# 显示头像的边框
+avatar_border: true
 # 设置主页个人信息随页面滚动
+# 如果您自定义了许多链接，请保持 false
 profile_sticky: false
 # 显示文章的 Category 信息
 show_categories: false
@@ -133,16 +172,6 @@ CNZZ_analytics:
 # ========== 其他 ========== #
 # 网站的标签页缩略图
 favicon: /assets/favicon.ico
-# 首页的文章摘要字数（默认显示 300 个字，填 0 则不显示摘要）
-truncate_length: 
-# 开启文章右侧的大纲目录
-toc: true
-# 开启博客页面的字数统计 & 阅读时间
-reading_info: true
-# 头图高度（默认是屏幕高度的 50%, 可以直接输入其他数字）
-index_intro_height: 50
-post_intro_height: 50
-about_intro_height: 50
 # 博客结尾的 copyright 信息
 copyright:
   enable: true
@@ -176,4 +205,25 @@ math:
     # 版本号不应该低于 '3.0.0'，否则您需要手动修改 CDN 链接。
     # 版本号 '3' 代表使用最新的 mathjax 3.x 版本
     version: 3.2.0
+
+# ========== 实验性功能 ========== #
+# 注意：接下来的选项为实验性功能。
+# 它们可能存在浏览器兼容性问题，或者可能导致网页功能性崩溃。
+
+# 自定义字体 - 浏览器兼容性问题
+# 基于 https://github.com/typekit/webfontloader 和 CSS Variables
+# 请阅读 README.md 文档的相关内容，确保正确启用此功能。
+custom_font:
+  enable: false
+  # 字体名，使用 ':' 选择字重和变体
+  name: 'Noto Sans SC:n3,n4,n5,n7'
+  # 字体 CDN 链接
+  url: 'https://fonts.googleapis.cnpmjs.org/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap'
+
+# ========== 主题开发 ========== #
+# Ensure visitor to get the latest version of source.
+# 确保访问者获取最新版本的资源。
+# Set a higher value before creating new release.
+# 创建新的 Release 前设置一个更高的值。
+source_version: 20210823
 ```
