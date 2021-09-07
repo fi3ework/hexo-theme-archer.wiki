@@ -221,9 +221,7 @@ custom_font:
   url: 'https://fonts.googleapis.cnpmjs.org/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap'
 
 # ========== 主题开发 ========== #
-# Ensure visitor to get the latest version of source.
 # 确保访问者获取最新版本的资源。
-# Set a higher value before creating new release.
 # 创建新的 Release 前设置一个更高的值。
 source_version: 20210823
 ```
