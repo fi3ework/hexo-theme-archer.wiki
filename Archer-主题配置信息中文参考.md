@@ -86,7 +86,6 @@ _404_image: '/intro/404-bg.jpg'
 # ========== Theme ========== #
 # 首页的文章摘要字数（默认显示 300 个字，填 0 则不显示摘要）
 truncate_length: 
-# Show read more button if using excerpt or abstract to display abstracts in index page
 # 显示「阅读更多」按钮，如果首页的文章配置了摘要或 hexo-excerpt
 read_more_button: false
 # 开启文章右侧的大纲目录
